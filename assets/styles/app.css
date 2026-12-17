@@ -1,3 +1,297 @@
+:root {
+    --bg: #0e1420;
+    --surface: #16202e;
+    --border: #243247;
+    --text: #e8edf4;
+    --muted: #93a1b5;
+    --accent: #f5c518;
+    --accent-dark: #d4a90a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ----- Header / navigation ----- */
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.brand:hover {
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.site-nav {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+/* ----- Page d'accueil ----- */
+
+.hero {
+    text-align: center;
+    padding: 3rem 0 2rem;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero .lead {
+    color: var(--muted);
+    max-width: 40rem;
+    margin: 0 auto 1.75rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #14181f;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: var(--accent-dark);
+    text-decoration: none;
+}
+
+/* ----- Formulaire de recherche ----- */
+
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin: 0 auto 1.5rem;
+}
+
+.search-form input[type="search"] {
+    flex: 1;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.search-form button {
+    padding: 0.6rem 1.2rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #14181f;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: var(--accent-dark);
+}
+
+/* ----- Liste / grille de films ----- */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.movie-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.movie-card > a {
+    color: var(--text);
+    display: block;
+}
+
+.movie-card > a:hover {
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card h2 {
+    font-size: 1rem;
+    margin: 0.6rem 0 0.2rem;
+    padding: 0 0.75rem;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0.75rem 0.75rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.card-meta .rating {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.poster-placeholder {
+    aspect-ratio: 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.empty {
+    color: var(--muted);
+    margin-top: 2rem;
+}
+
+/* ----- Fiche film ----- */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.movie-detail {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.movie-poster {
+    flex: 0 0 280px;
+    max-width: 280px;
+}
+
+.movie-poster img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+.movie-info {
+    flex: 1;
+    min-width: 280px;
+}
+
+.movie-info h1 {
+    margin-top: 0;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.overview {
+    font-size: 1.05rem;
+}
+
+.movie-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.4rem 1.5rem;
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.movie-meta div {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.movie-meta dt {
+    font-weight: 600;
+}
+
+.movie-meta dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+.genres {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+}
+
+.genres li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
 }
