@@ -1,0 +1,6 @@
+<form class="search-form" action="{{ path('app_movie_search') }}" method="get" role="search">
+    <label class="visually-hidden" for="movie-search">Rechercher un film</label>
+    <input id="movie-search" type="search" name="q" placeholder="Rechercher un film…"
+           value="{{ searchQuery|default('') }}" required>
+    <button type="submit">Rechercher</button>
+</form>

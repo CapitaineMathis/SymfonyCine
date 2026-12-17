@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil – SymfonyCine{% endblock %}
+
+{% block body %}
+<section class="hero">
+    <h1>{{ welcomeMessage }}</h1>
+    <p class="lead">
+        Recherchez un film, découvrez les titres populaires et consultez
+        toutes les informations : synopsis, note, durée, genres…
+    </p>
+
+    {% include 'movie/_search_form.html.twig' %}
+
+    <p><a class="btn" href="{{ path('app_movie_index') }}">Voir les films populaires</a></p>
+</section>
+{% endblock %}

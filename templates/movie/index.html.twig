@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pageTitle|default('Films') }} – SymfonyCine{% endblock %}
+
+{% block body %}
+<h1>{{ pageTitle|default('Films populaires') }}</h1>
+
+{% include 'movie/_search_form.html.twig' %}
+
+{% if movies is empty %}
+    <p class="empty">Aucun film trouvé.</p>
+{% else %}
+    <div class="movie-grid">
+        {% for movie in movies %}
+            <article class="movie-card">
+                <a href="{{ path('app_movie_show', { id: movie.id }) }}">
+                    {% if movie.poster_path %}
+                        <img src="https://image.tmdb.org/t/p/w342{{ movie.poster_path }}"
+                             alt="Affiche de {{ movie.title }}" loading="lazy">
+                    {% else %}
+                        <div class="poster-placeholder">Pas d'affiche</div>
+                    {% endif %}
+                    <h2>{{ movie.title }}</h2>
+                </a>
+                <div class="card-meta">
+                    <span>{{ movie.release_date ? movie.release_date|date('Y') : '—' }}</span>
+                    <span class="rating">⭐ {{ movie.vote_average ? '%.1f'|format(movie.vote_average) : '—' }}</span>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}
