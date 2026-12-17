@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie.title }} – SymfonyCine{% endblock %}
+
+{% block body %}
+<p><a class="back-link" href="{{ path('app_movie_index') }}">← Retour aux films</a></p>
+
+<article class="movie-detail">
+    <div class="movie-poster">
+        {% if movie.poster_path %}
+            <img src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}"
+                 alt="Affiche de {{ movie.title }}">
+        {% else %}
+            <div class="poster-placeholder">Pas d'affiche</div>
+        {% endif %}
+    </div>
+
+    <div class="movie-info">
+        <h1>{{ movie.title }}</h1>
+
+        {% if movie.original_title and movie.original_title != movie.title %}
+            <p class="muted">Titre original : {{ movie.original_title }}</p>
+        {% endif %}
+
+        <p class="overview">{{ movie.overview ?: 'Aucune description disponible.' }}</p>
+
+        <dl class="movie-meta">
+            <div>
+                <dt>Note</dt>
+                <dd>⭐ {{ movie.vote_average ? '%.1f'|format(movie.vote_average) ~ '/10' : '—' }}
+                    ({{ movie.vote_count }} votes)</dd>
+            </div>
+            <div>
+                <dt>Date de sortie</dt>
+                <dd>{{ movie.release_date ? movie.release_date|date('d/m/Y') : 'Inconnue' }}</dd>
+            </div>
+            <div>
+                <dt>Durée</dt>
+                <dd>{{ movie.runtime ? movie.runtime ~ ' minutes' : 'Inconnue' }}</dd>
+            </div>
+            <div>
+                <dt>Langue</dt>
+                <dd>{{ movie.original_language ? movie.original_language|upper : 'Inconnue' }}</dd>
+            </div>
+            <div>
+                <dt>Statut</dt>
+                <dd>{{ movie.status ?: 'Inconnu' }}</dd>
+            </div>
+            <div>
+                <dt>Budget</dt>
+                <dd>{{ movie.budget ? movie.budget|number_format(0, ',', ' ') ~ ' $' : 'Inconnu' }}</dd>
+            </div>
+            <div>
+                <dt>Recettes</dt>
+                <dd>{{ movie.revenue ? movie.revenue|number_format(0, ',', ' ') ~ ' $' : 'Inconnu' }}</dd>
+            </div>
+        </dl>
+
+        <h2>Genres</h2>
+        {% if movie.genres is empty %}
+            <p class="muted">Aucun genre disponible.</p>
+        {% else %}
+            <ul class="genres">
+                {% for genre in movie.genres %}
+                    <li>{{ genre.name }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}
